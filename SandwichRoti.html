@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Sandwich Roti Rayyan</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#fafafa; padding:20px; }
+    h1 { text-align:center; }
+    .card { max-width:400px; margin:20px auto; padding:20px; background:white; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,.1);}
+    label { display:block; margin-top:12px; }
+    input, select, button { width:100%; padding:10px; margin-top:6px; border-radius:6px; border:1px solid #ccc; }
+    button { background:#2b6cb0; color:white; font-weight:bold; cursor:pointer; border:none; }
+    button:hover { background:#1a4f7a; }
+    .msg { margin-top:12px; color:green; font-weight:bold; text-align:center; }
+  </style>
+</head>
+<body>
+  <h1>Sandwich Roti Rayyan</h1>
+
+  <div class="card">
+    <h2>Pesan Sandwich</h2>
+    <label>Nama Pembeli:</label>
+    <input type="text" id="nama" placeholder="Masukkan nama Anda"/>
+
+    <label>Pilih Varian:</label>
+    <select id="varian">
+      <option value="Coklat">Coklat</option>
+      <option value="Keju">Keju</option>
+      <option value="Daging">Daging</option>
+    </select>
+
+    <label>Jumlah:</label>
+    <input type="number" id="jumlah" min="1" value="1"/>
+
+    <button onclick="pesan()">Pesan</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+<script>
+function pesan() {
+  const nama = document.getElementById("nama").value.trim();
+  const varian = document.getElementById("varian").value;
+  const jumlah = document.getElementById("jumlah").value;
+
+  if (!nama) {
+    alert("Nama harus diisi!");
+    return;
+  }
+
+  const order = { nama, varian, jumlah };
+
+  // simpan ke localStorage
+  let orders = JSON.parse(localStorage.getItem("orders") || "[]");
+  orders.push(order);
+  localStorage.setItem("orders", JSON.stringify(orders));
+
+  document.getElementById("msg").innerText = "Pesanan berhasil dikirim!";
+  document.getElementById("nama").value = "";
+  document.getElementById("jumlah").value = 1;
+}
+</script>
+</body>
+</html>
